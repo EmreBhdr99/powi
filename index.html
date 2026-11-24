@@ -103,6 +103,25 @@
   footer a { text-decoration: none; font-weight: 700; }
   footer a:hover { color: var(--ink); }
   .links { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+  .sample { text-align: center; font-size: 12px; color: var(--muted); margin: 10px 0 0; }
+  .waitlist { margin-top: 22px; max-width: 520px; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 18px; }
+  .wl-title { font-weight: 900; font-size: 18px; margin: 0 0 4px; }
+  .wl-sub { color: var(--muted); font-size: 15px; line-height: 1.5; margin: 0 0 14px; }
+  .wl-sub b { color: var(--ink); }
+  .btn.ig { background: var(--ink); color: var(--bg); padding: 12px 22px; }
+  #wl-form { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .wl-label { display: block; font-weight: 800; font-size: 15px; margin: 0 0 8px; }
+  .wl-row { display: flex; gap: 8px; }
+  @media (max-width: 420px) { .wl-row { flex-direction: column; } }
+  .wl-venue { flex: 1; min-width: 0; font: inherit; font-size: 16px; padding: 12px 16px; border-radius: 99px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+  .wl-venue:focus { outline: 2px solid var(--green); outline-offset: 1px; }
+  #wl-form .btn { border: 0; cursor: pointer; font: inherit; font-weight: 900; padding: 12px 22px; }
+  #wl-form .btn[disabled] { opacity: .6; cursor: default; }
+  .wl-note { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+  .wl-msg { font-size: 14px; font-weight: 700; margin: 8px 0 0; }
+  .wl-msg:empty { display: none; }
+  .wl-msg.ok { color: var(--green-ink); } .wl-msg.err { color: #D14343; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 </style>
 </head>
 <body>
@@ -138,7 +157,21 @@
             <span><small>Yakında</small><b>App Store</b></span>
           </span>
         </div>
-        <p class="note">İlk olarak İstanbul'da. Yayına çıktığımızda ilk sen haberdar ol: <a href="mailto:destek@powiapp.com?subject=Powi%20yay%C4%B1nda%20haber%20ver">destek@powiapp.com</a></p>
+        <div class="waitlist" id="oner">
+          <p class="wl-title">Çıkınca ilk Instagram'da duyuracağız</p>
+          <p class="wl-sub">İlk olarak İstanbul'da, Üsküdar'dan başlıyoruz. Kurucu Mekanlarımızda ilk ziyaretinde <b>3 hoş geldin damgası</b> seni bekleyecek.</p>
+          <a class="btn ig" href="https://www.instagram.com/powiapp/" target="_blank" rel="noopener">@powiapp'i takip et</a>
+          <form id="wl-form" novalidate>
+            <label class="wl-label" for="wl-venue">Powi'yi ilk hangi mekanda görmek istersin?</label>
+            <div class="wl-row">
+              <input id="wl-venue" class="wl-venue" type="text" name="venue" maxlength="120" placeholder="Müdavimi olduğun mekan" autocomplete="off">
+              <button class="btn" type="submit">Öner</button>
+            </div>
+            <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <p class="wl-note">Yalnızca mekan adını kaydederiz; adını ya da iletişim bilgini istemiyoruz.</p>
+            <p class="wl-msg" role="status" aria-live="polite"></p>
+          </form>
+        </div>
       </div>
       <div aria-hidden="true">
         <div class="phone"><div class="screen">
@@ -151,6 +184,7 @@
           <div class="card"><div class="name">Sahil Kahvesi</div><div class="sub">8 / 10 damga · Ücretsiz kahve</div>
             <div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div></div>
         </div></div>
+        <p class="sample">Örnek ekran</p>
       </div>
     </div>
   </div>
@@ -226,5 +260,29 @@
   </div>
 </footer>
 
+<script>
+(function () {
+  var URL = "https://yeqainwpwntcotnawssa.supabase.co", KEY = "sb_publishable_0fBapSmQ8qU9Lp6x5BRHkw_dll-gI2T";
+  var f = document.getElementById("wl-form"); if (!f) return;
+  var msg = f.querySelector(".wl-msg"), btn = f.querySelector("button");
+  function say(t, ok) { msg.textContent = t; msg.className = "wl-msg " + (ok ? "ok" : "err"); }
+  f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var venue = f.venue.value.trim();
+    if (f.website.value) { f.reset(); say("Teşekkürler! Önerini aldık.", true); return; }
+    if (venue.length < 2) { say("Mekanın adını yaz.", false); f.venue.focus(); return; }
+    btn.disabled = true; say("", true);
+    fetch(URL + "/rest/v1/rpc/suggest_venue", {
+      method: "POST",
+      headers: { "apikey": KEY, "Content-Type": "application/json" },
+      body: JSON.stringify({ p_venue: venue })
+    }).then(function (r) {
+      if (r.ok) { f.reset(); say("Teşekkürler! En çok önerilen mekanlarla görüşüp Powi'yi oraya getireceğiz.", true); }
+      else { say("Bir sorun oldu, birazdan tekrar dene.", false); }
+    }).catch(function () { say("Bağlantı kurulamadı, birazdan tekrar dene.", false); })
+      .then(function () { btn.disabled = false; });
+  });
+})();
+</script>
 </body>
 </html>
