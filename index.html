@@ -104,23 +104,27 @@
   footer a:hover { color: var(--ink); }
   .links { display: flex; flex-wrap: wrap; gap: 8px 22px; }
   .sample { text-align: center; font-size: 12px; color: var(--muted); margin: 10px 0 0; }
-  .waitlist { margin-top: 22px; max-width: 520px; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 18px; }
-  .wl-title { font-weight: 900; font-size: 18px; margin: 0 0 4px; }
+  .waitlist { margin-top: 22px; max-width: 520px; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 20px; scroll-margin-top: 80px; }
+  .wl-count { margin: 0 0 12px; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; color: var(--muted); font-weight: 700; font-size: 15px; }
+  .wl-count b { font-size: 40px; line-height: 1; font-weight: 900; color: var(--green-ink); font-variant-numeric: tabular-nums; letter-spacing: -1px; }
+  .wl-count.off { display: none; }
+  .wl-title { font-weight: 900; font-size: 20px; margin: 0 0 4px; }
   .wl-sub { color: var(--muted); font-size: 15px; line-height: 1.5; margin: 0 0 14px; }
   .wl-sub b { color: var(--ink); }
-  .btn.ig { background: var(--ink); color: var(--bg); padding: 12px 22px; }
-  #wl-form { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
-  .wl-label { display: block; font-weight: 800; font-size: 15px; margin: 0 0 8px; }
-  .wl-row { display: flex; gap: 8px; }
-  @media (max-width: 420px) { .wl-row { flex-direction: column; } }
-  .wl-venue { flex: 1; min-width: 0; font: inherit; font-size: 16px; padding: 12px 16px; border-radius: 99px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
-  .wl-venue:focus { outline: 2px solid var(--green); outline-offset: 1px; }
-  #wl-form .btn { border: 0; cursor: pointer; font: inherit; font-weight: 900; padding: 12px 22px; }
-  #wl-form .btn[disabled] { opacity: .6; cursor: default; }
-  .wl-note { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+  .btn.ig { background: var(--ink); color: var(--bg); padding: 10px 18px; font-size: 14px; }
+  .wl-label { display: block; font-weight: 800; font-size: 14px; margin: 12px 0 6px; }
+  .wl-label .opt-l { font-weight: 600; color: var(--muted); }
+  .wl-in { width: 100%; font: inherit; font-size: 16px; padding: 12px 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+  .wl-in:focus { outline: 2px solid var(--green); outline-offset: 1px; }
+  .wl-check { display: flex; align-items: center; gap: 8px; margin: 12px 0 14px; font-size: 15px; font-weight: 700; cursor: pointer; }
+  .wl-check input { width: 18px; height: 18px; accent-color: var(--green); }
+  .waitlist .btn:not(.ig) { width: 100%; border: 0; cursor: pointer; font: inherit; font-weight: 900; padding: 14px 22px; justify-content: center; }
+  .waitlist .btn[disabled] { opacity: .6; cursor: default; }
+  .wl-note { font-size: 13px; color: var(--muted); margin: 10px 0 0; }
   .wl-msg { font-size: 14px; font-weight: 700; margin: 8px 0 0; }
   .wl-msg:empty { display: none; }
   .wl-msg.ok { color: var(--green-ink); } .wl-msg.err { color: #D14343; }
+  .wl-ig { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; font-size: 14px; color: var(--muted); }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 </style>
 </head>
@@ -157,22 +161,32 @@
             <span><small>Yakında</small><b>App Store</b></span>
           </span>
         </div>
-        <div class="waitlist" id="oner">
-          <p class="wl-title">Çıkınca ilk Instagram'da duyuracağız</p>
-          <p class="wl-sub">İlk olarak İstanbul'da, Üsküdar'dan başlıyoruz. Kurucu Mekanlarımızda ilk ziyaretinde <b>3 hoş geldin damgası</b> seni bekleyecek.</p>
-          <a class="btn ig" href="https://www.instagram.com/powiapp/" target="_blank" rel="noopener">@powiapp'i takip et</a>
+        <div class="waitlist" id="katil"><span id="oner"></span>
+          <p class="wl-count" aria-live="polite"><b id="wl-num">&nbsp;</b> <span id="wl-num-label">kişi topluluğa katıldı</span></p>
+          <p class="wl-title">Topluluğa katıl</p>
+          <p class="wl-sub">Uygulama henüz mağazada değil ama topluluk şimdiden toplanıyor. <b>Ne kadar kalabalık olursak, o kadar çok işletmeye ulaşırız.</b> Müdavimi olduğun mekanı yaz, ilk oraya gidelim.</p>
           <form id="wl-form" novalidate>
-            <label class="wl-label" for="wl-venue">Powi'yi ilk hangi mekanda görmek istersin?</label>
-            <div class="wl-row">
-              <input id="wl-venue" class="wl-venue" type="text" name="venue" maxlength="120" placeholder="Müdavimi olduğun mekan" autocomplete="off">
-              <button class="btn" type="submit">Öner</button>
-            </div>
+            <label class="wl-label" for="wl-venue">Müdavimi olduğun mekan</label>
+            <input id="wl-venue" class="wl-in" type="text" name="venue" maxlength="120" placeholder="Ör. Fincan Kahve" autocomplete="off" required>
+            <label class="wl-label" for="wl-district">Semt <span class="opt-l">(isteğe bağlı)</span></label>
+            <input id="wl-district" class="wl-in" type="text" name="district" maxlength="60" placeholder="Ör. Üsküdar" autocomplete="off">
+            <label class="wl-check"><input type="checkbox" name="owner"> Bir işletmem var</label>
             <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-            <p class="wl-note">Yalnızca mekan adını kaydederiz; adını ya da iletişim bilgini istemiyoruz.</p>
+            <button class="btn" type="submit">Topluluğa katıl</button>
+            <p class="wl-note">Yalnızca mekan ve semt adını kaydederiz; adını ya da iletişim bilgini istemiyoruz. <a href="/gizlilik#mekan-onerisi">Ayrıntılar</a></p>
             <p class="wl-msg" role="status" aria-live="polite"></p>
           </form>
+          <div class="wl-done" hidden>
+            <p class="wl-title">Topluluktasın! 🎉</p>
+            <p class="wl-sub">Arkadaşlarını da çağır; ne kadar çok olursak işletmeleri ikna etmek o kadar kolay.</p>
+            <button class="btn wl-share" type="button">Arkadaşlarınla paylaş</button>
+            <p class="wl-msg ok wl-share-msg" role="status" aria-live="polite"></p>
+          </div>
+          <div class="wl-ig">
+            <span>Çıkınca ilk Instagram'da duyuracağız.</span>
+            <a class="btn ig" href="https://www.instagram.com/powiapp/" target="_blank" rel="noopener">@powiapp'i takip et</a>
+          </div>
         </div>
-      </div>
       <div aria-hidden="true">
         <div class="phone"><div class="screen">
           <div class="top">Kartlarım</div>
@@ -263,24 +277,66 @@
 <script>
 (function () {
   var URL = "https://yeqainwpwntcotnawssa.supabase.co", KEY = "sb_publishable_0fBapSmQ8qU9Lp6x5BRHkw_dll-gI2T";
-  var f = document.getElementById("wl-form"); if (!f) return;
-  var msg = f.querySelector(".wl-msg"), btn = f.querySelector("button");
+  var box = document.getElementById("katil"); if (!box) return;
+  var f = document.getElementById("wl-form"), done = box.querySelector(".wl-done");
+  var msg = f.querySelector(".wl-msg"), btn = f.querySelector("button[type=submit]");
+  var countEl = box.querySelector(".wl-count"), num = document.getElementById("wl-num");
+  var JOINED = "powi_topluluk";
+  var q = new URLSearchParams(location.search);
+  var ref = q.get("ref") || q.get("utm_source") || "";
+  var shown = 0;
+
+  function rpc(name, body) {
+    return fetch(URL + "/rest/v1/rpc/" + name, {
+      method: "POST",
+      headers: { "apikey": KEY, "Content-Type": "application/json" },
+      body: JSON.stringify(body || {})
+    }).then(function (r) { if (!r.ok) throw r; return r.json(); });
+  }
+  function fmt(n) { return n.toLocaleString("tr-TR"); }
+  function showCount(n) {
+    if (typeof n !== "number" || !isFinite(n)) return;
+    countEl.classList.remove("off");
+    var from = shown || Math.max(0, n - 40), t0 = null, dur = shown ? 500 : 1100;
+    shown = n;
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) { num.textContent = fmt(n); return; }
+    requestAnimationFrame(function step(t) {
+      if (!t0) t0 = t;
+      var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      num.textContent = fmt(Math.round(from + (n - from) * e));
+      if (p < 1) requestAnimationFrame(step);
+    });
+  }
   function say(t, ok) { msg.textContent = t; msg.className = "wl-msg " + (ok ? "ok" : "err"); }
+  function joined() { f.hidden = true; done.hidden = false; }
+
+  countEl.classList.add("off");
+  rpc("community_count").then(showCount).catch(function () {});
+  try { if (localStorage.getItem(JOINED)) joined(); } catch (e) {}
+
   f.addEventListener("submit", function (e) {
     e.preventDefault();
     var venue = f.venue.value.trim();
-    if (f.website.value) { f.reset(); say("Teşekkürler! Önerini aldık.", true); return; }
-    if (venue.length < 2) { say("Mekanın adını yaz.", false); f.venue.focus(); return; }
+    if (f.website.value) { f.reset(); joined(); return; }
+    if (venue.length < 2) { say("Müdavimi olduğun mekanın adını yaz.", false); f.venue.focus(); return; }
     btn.disabled = true; say("", true);
-    fetch(URL + "/rest/v1/rpc/suggest_venue", {
-      method: "POST",
-      headers: { "apikey": KEY, "Content-Type": "application/json" },
-      body: JSON.stringify({ p_venue: venue })
-    }).then(function (r) {
-      if (r.ok) { f.reset(); say("Teşekkürler! En çok önerilen mekanlarla görüşüp Powi'yi oraya getireceğiz.", true); }
-      else { say("Bir sorun oldu, birazdan tekrar dene.", false); }
-    }).catch(function () { say("Bağlantı kurulamadı, birazdan tekrar dene.", false); })
+    rpc("join_community", { p_venue: venue, p_district: f.district.value.trim() || null, p_is_owner: f.owner.checked, p_ref: ref || null })
+      .then(function (n) {
+        try { localStorage.setItem(JOINED, "1"); } catch (e) {}
+        f.reset(); joined(); showCount(n);
+      })
+      .catch(function (r) { say(r && r.status ? "Bir sorun oldu, birazdan tekrar dene." : "Bağlantı kurulamadı, birazdan tekrar dene.", false); })
       .then(function () { btn.disabled = false; });
+  });
+
+  var shareMsg = done.querySelector(".wl-share-msg");
+  done.querySelector(".wl-share").addEventListener("click", function () {
+    var data = { title: "Powi", text: "Sevdiğin mekanlarla arandaki bağı güçlendiren Powi topluluğuna katıl ☕️", url: "https://powiapp.com/?ref=paylasim#katil" };
+    if (navigator.share) { navigator.share(data).catch(function () {}); return; }
+    var txt = data.text + " " + data.url;
+    (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject())
+      .then(function () { shareMsg.textContent = "Bağlantı kopyalandı."; })
+      .catch(function () { shareMsg.textContent = data.url; });
   });
 })();
 </script>
